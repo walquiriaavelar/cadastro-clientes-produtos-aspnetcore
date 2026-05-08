@@ -130,7 +130,7 @@ Views/Products/Details.cshtml
 Views/Products/Delete.cshtml
 ```
 
-As telas de cadastro e edição possuem um campo de seleção de Cliente, atendendo ao diferencial solicitado no enunciado.
+As telas de cadastro e edição possuem um campo de seleção de Cliente, permitindo vincular o produto ao cliente responsável.
 
 ---
 
@@ -177,7 +177,7 @@ services.AddTransient<Domain.Interfaces.IProductRepository, Data.Repositories.Pr
 
 O projeto original já possuía a entidade `Product`, porém ela estava relacionada com `Category`.
 
-Como o enunciado da prova define que Produto deve estar relacionado com Cliente, foi ajustado o relacionamento da entidade Produto para Cliente.
+O relacionamento de Produto foi ajustado para Cliente, permitindo representar o vínculo entre clientes e produtos cadastrados.
 
 A entidade Produto passou a utilizar:
 
@@ -233,7 +233,7 @@ Isso significa que:
 - Os dados aparecem normalmente nas telas durante o uso da aplicação.
 - Ao parar e iniciar novamente a aplicação, os dados podem ser perdidos.
 - Não há dependência de MySQL, SQL Server ou outro banco externo para executar o projeto.
-- A configuração original foi mantida para preservar o padrão disponibilizado no desafio.
+- A configuração foi mantida para preservar a simplicidade do projeto e facilitar sua execução local, sem necessidade de configurar um banco externo.
 
 Essa decisão evita alterações estruturais desnecessárias e mantém o comportamento original do projeto.
 
@@ -372,8 +372,10 @@ O cadastro de Produtos foi criado seguindo o mesmo padrão utilizado no cadastro
 
 ## Observações finais
 
-O cadastro de Produtos foi implementado conforme o enunciado da prova prática.
+O cadastro de Produtos foi implementado com fluxo completo de listagem, criação, edição, detalhes e exclusão.
 
-Foi incluído o diferencial solicitado: a seleção do Cliente no momento do cadastro e edição do Produto.
+A aplicação permite selecionar o Cliente no momento do cadastro e edição do Produto, mantendo o vínculo entre as entidades.
+
+Este projeto demonstra o uso de ASP.NET Core MVC com ViewModels, Services, Repositories, AutoMapper e Entity Framework Core InMemory.
 
 A aplicação compila com sucesso e permite executar o fluxo completo de cadastro, edição, detalhes, exclusão e listagem de produtos.
